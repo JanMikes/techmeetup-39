@@ -34,7 +34,7 @@ jobs:
 
       - name: Build Slidev
         working-directory: presentation
-        run: npm run build -- --base /techmeetup-39/
+        run: npm run build -- --base /
 
       - name: Setup Pages
         uses: actions/configure-pages@v4
