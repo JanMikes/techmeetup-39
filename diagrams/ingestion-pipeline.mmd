@@ -1,0 +1,30 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0EA5E9', 'primaryTextColor': '#1E1E1E', 'lineColor': '#64748B', 'background': '#FFFFFF'}}}%%
+flowchart LR
+    subgraph Sources["📥 Content Sources"]
+        CMS[Strapi CMS<br/>Web Content]
+        PDF[PDF Files]
+        IMG[Images]
+    end
+
+    subgraph Processing["⚙️ Processing"]
+        EXT[Extract Text<br/>PdfParser / Vision API]
+        CLEAN[Clean &<br/>Normalize]
+        CHUNK[Chunk<br/>~1000 tokens]
+        EMBED[Generate<br/>Embedding]
+    end
+
+    subgraph Storage["💾 Storage"]
+        PG[(pgvector<br/>PostgreSQL)]
+    end
+
+    CMS --> EXT
+    PDF --> EXT
+    IMG --> EXT
+    EXT --> CLEAN
+    CLEAN --> CHUNK
+    CHUNK --> EMBED
+    EMBED --> PG
+
+    style Sources fill:#FEF3C7,stroke:#F59E0B
+    style Processing fill:#E0F2FE,stroke:#0EA5E9
+    style Storage fill:#ECFDF5,stroke:#10B981

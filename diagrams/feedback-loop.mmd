@@ -1,0 +1,25 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0EA5E9', 'primaryTextColor': '#1E1E1E', 'lineColor': '#64748B', 'background': '#FFFFFF'}}}%%
+flowchart TB
+    USER["👤 User asks question"]
+    BOT["🤖 Bot responds"]
+    RATE["👍/👎 User rates"]
+
+    ANALYZE["📊 Analyze<br/>failed queries"]
+    IMPROVE["🔧 Improve<br/>chunking/search"]
+    CONTENT["📝 Add missing<br/>content to CMS"]
+    TUNE["⚙️ Tune<br/>parameters"]
+
+    USER --> BOT
+    BOT --> RATE
+    RATE --> ANALYZE
+    ANALYZE --> IMPROVE
+    ANALYZE --> CONTENT
+    ANALYZE --> TUNE
+    IMPROVE --> BOT
+    CONTENT --> BOT
+    TUNE --> BOT
+
+    style USER fill:#FEF3C7,stroke:#F59E0B
+    style BOT fill:#E0F2FE,stroke:#0EA5E9
+    style RATE fill:#ECFDF5,stroke:#10B981
+    style ANALYZE fill:#F3E8FF,stroke:#A855F7

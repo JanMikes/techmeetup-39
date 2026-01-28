@@ -1,0 +1,177 @@
+/* Geeky Mono Theme - Clean & Readable */
+
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-mono: 'JetBrains Mono', monospace;
+  --color-text: #1e293b;
+  --color-text-muted: #64748b;
+  --color-primary: #2563eb;
+  --color-bg: #ffffff;
+  --color-bg-subtle: #f8fafc;
+  --color-border: #e2e8f0;
+}
+
+/* Base */
+.slidev-layout {
+  background: var(--color-bg) !important;
+  color: var(--color-text) !important;
+  font-family: var(--font-mono) !important;
+  padding: 3rem 4rem !important;
+}
+
+/* Typography */
+h1 {
+  font-family: var(--font-mono) !important;
+  font-size: 2.8rem !important;
+  font-weight: 700 !important;
+  color: var(--color-text) !important;
+  line-height: 1.2 !important;
+  margin-bottom: 1.5rem !important;
+}
+
+h2 {
+  font-family: var(--font-mono) !important;
+  font-size: 1.8rem !important;
+  font-weight: 600 !important;
+  color: var(--color-primary) !important;
+  margin-bottom: 1rem !important;
+}
+
+p, li {
+  font-family: var(--font-mono) !important;
+  font-size: 1.25rem !important;
+  line-height: 1.8 !important;
+  color: var(--color-text) !important;
+}
+
+li {
+  margin-bottom: 0.5rem !important;
+}
+
+strong, b {
+  color: var(--color-primary) !important;
+  font-weight: 600 !important;
+}
+
+/* Code */
+pre {
+  background: #0f172a !important;
+  border-radius: 8px !important;
+  padding: 1.25rem !important;
+  font-size: 0.95rem !important;
+  line-height: 1.6 !important;
+}
+
+code {
+  font-family: var(--font-mono) !important;
+  font-size: 0.95rem !important;
+}
+
+:not(pre) > code {
+  background: #e2e8f0 !important;
+  color: #0f172a !important;
+  padding: 0.1em 0.4em !important;
+  border-radius: 4px !important;
+  font-size: 1.1rem !important;
+}
+
+/* Center layout */
+.slidev-layout.center {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.slidev-layout.center h1 {
+  font-size: 3.5rem !important;
+  text-align: center !important;
+}
+
+/* Mermaid - Full screen centered */
+.slidev-layout.center .mermaid {
+  width: 100% !important;
+  max-width: 900px !important;
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+.mermaid {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+.mermaid svg {
+  max-height: 500px !important;
+  width: auto !important;
+}
+
+/* Grid */
+.slidev-layout .grid {
+  gap: 2rem !important;
+}
+
+/* Tables */
+table {
+  font-family: var(--font-mono) !important;
+  font-size: 1.1rem !important;
+  border-collapse: collapse !important;
+}
+
+th {
+  background: #1e293b !important;
+  color: white !important;
+  padding: 0.75rem 1rem !important;
+  text-align: left !important;
+  font-weight: 600 !important;
+}
+
+td {
+  padding: 0.6rem 1rem !important;
+  border-bottom: 1px solid var(--color-border) !important;
+}
+
+tr:nth-child(even) {
+  background: var(--color-bg-subtle) !important;
+}
+
+/* Images */
+img {
+  border-radius: 8px !important;
+}
+
+/* Slide number */
+.slidev-page-number {
+  font-family: var(--font-mono) !important;
+  font-size: 0.85rem !important;
+  color: var(--color-text-muted) !important;
+}
+
+/* Progress */
+.slidev-progress {
+  background: var(--color-primary) !important;
+  height: 2px !important;
+}
+
+/* Animations */
+.slidev-vclick-hidden {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+.slidev-vclick-target {
+  transition: all 0.2s ease-out;
+}
+
+/* Footer line */
+.slidev-layout::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--color-primary);
+}

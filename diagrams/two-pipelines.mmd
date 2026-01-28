@@ -1,0 +1,20 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0EA5E9', 'primaryTextColor': '#1E1E1E', 'lineColor': '#64748B', 'background': '#FFFFFF'}}}%%
+flowchart TB
+    subgraph Ingestion["⏰ INGESTION (Offline, Cron)"]
+        direction LR
+        I1[Content] --> I2[Extract] --> I3[Chunk] --> I4[Embed] --> I5[(Store)]
+    end
+
+    subgraph Query["⚡ QUERY (Realtime, Per Request)"]
+        direction LR
+        Q1[Question] --> Q2[Embed] --> Q3[Search] --> Q4[Context] --> Q5[LLM] --> Q6[Response]
+    end
+
+    DB[(pgvector)]
+
+    Ingestion -.->|writes| DB
+    DB -.->|reads| Query
+
+    style Ingestion fill:#FEF3C7,stroke:#F59E0B
+    style Query fill:#E0F2FE,stroke:#0EA5E9
+    style DB fill:#ECFDF5,stroke:#10B981

@@ -1,0 +1,37 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0EA5E9', 'primaryTextColor': '#1E1E1E', 'primaryBorderColor': '#0EA5E9', 'lineColor': '#64748B', 'secondaryColor': '#10B981', 'tertiaryColor': '#F5F5F5', 'background': '#FFFFFF'}}}%%
+flowchart TB
+    subgraph Frontend["🖥️ Frontend"]
+        UI[Chat Widget<br/>Stimulus + Bootstrap 5]
+    end
+
+    subgraph Symfony["🟣 Symfony App"]
+        subgraph Pipelines["Pipelines"]
+            ING[Ingestion<br/>cron job]
+            RAG[RAG Query<br/>Pipeline]
+            CHAT[Chat<br/>Controller]
+        end
+    end
+
+    subgraph Data["💾 Data Layer"]
+        PG[(PostgreSQL 17<br/>+ pgvector)]
+        REDIS[(Redis 7<br/>Cache)]
+    end
+
+    subgraph External["☁️ External Services"]
+        OPENAI[OpenAI APIs<br/>GPT-4o-mini • Embeddings<br/>Vision • Moderation]
+        CMS[Strapi CMS<br/>Content Source]
+    end
+
+    UI <-->|SSE Stream| CHAT
+    CHAT --> RAG
+    RAG --> PG
+    RAG --> REDIS
+    RAG --> OPENAI
+    ING --> CMS
+    ING --> PG
+    ING --> OPENAI
+
+    style Frontend fill:#E0F2FE,stroke:#0EA5E9
+    style Symfony fill:#F3E8FF,stroke:#A855F7
+    style Data fill:#ECFDF5,stroke:#10B981
+    style External fill:#FEF3C7,stroke:#F59E0B

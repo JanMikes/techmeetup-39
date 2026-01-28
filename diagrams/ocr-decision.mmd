@@ -1,0 +1,32 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0EA5E9', 'primaryTextColor': '#1E1E1E', 'lineColor': '#64748B', 'background': '#FFFFFF'}}}%%
+flowchart TD
+    START[/"📄 Input File"/]
+
+    IS_PDF{Is PDF?}
+    IS_IMG{Is Image?}
+
+    PDF_PARSE["📖 Smalot\PdfParser<br/>Extract Text"]
+    HAS_TEXT{Has valid<br/>text?}
+
+    VISION["👁️ OpenAI Vision API<br/>GPT-4o OCR"]
+
+    OUTPUT[/"✅ Extracted Text"/]
+    SKIP[/"⏭️ Skip File"/]
+
+    START --> IS_PDF
+    IS_PDF -->|Yes| PDF_PARSE
+    IS_PDF -->|No| IS_IMG
+
+    PDF_PARSE --> HAS_TEXT
+    HAS_TEXT -->|Yes, good text| OUTPUT
+    HAS_TEXT -->|No/garbage| VISION
+
+    IS_IMG -->|Yes| VISION
+    IS_IMG -->|No| SKIP
+
+    VISION --> OUTPUT
+
+    style START fill:#FEF3C7,stroke:#F59E0B
+    style OUTPUT fill:#ECFDF5,stroke:#10B981
+    style VISION fill:#E0F2FE,stroke:#0EA5E9
+    style PDF_PARSE fill:#F3E8FF,stroke:#A855F7

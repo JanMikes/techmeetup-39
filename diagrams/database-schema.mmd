@@ -1,0 +1,53 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0EA5E9', 'primaryTextColor': '#1E1E1E', 'lineColor': '#64748B', 'background': '#FFFFFF'}}}%%
+erDiagram
+    AiDocument {
+        uuid id PK
+        string url
+        string title
+        string type
+        string hash "Change detection"
+        json metadata
+        datetime createdAt
+        datetime updatedAt
+    }
+
+    AiChunk {
+        uuid id PK
+        uuid documentId FK
+        text content
+        int chunkIndex
+        int tokenCount
+        json metadata
+        datetime createdAt
+    }
+
+    AiEmbedding {
+        uuid id PK
+        uuid chunkId FK
+        vector vector "1536 dimensions"
+        string model
+        int dimensions
+        datetime createdAt
+    }
+
+    AiConversation {
+        uuid id PK
+        uuid guestId
+        datetime startedAt
+        datetime endedAt
+        string ipAddress
+    }
+
+    AiMessage {
+        uuid id PK
+        uuid conversationId FK
+        string role "user/assistant"
+        text content
+        json citations
+        json metadata
+        datetime createdAt
+    }
+
+    AiDocument ||--o{ AiChunk : "has many"
+    AiChunk ||--|| AiEmbedding : "has one"
+    AiConversation ||--o{ AiMessage : "has many"

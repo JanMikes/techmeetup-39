@@ -1,0 +1,23 @@
+%%{init: {'theme': 'base', 'themeVariables': { 'primaryColor': '#0EA5E9', 'primaryTextColor': '#1E1E1E', 'lineColor': '#64748B', 'background': '#FFFFFF'}}}%%
+flowchart LR
+    Q[/"❓ User Question"/]
+
+    MOD{{"🛡️ Moderation<br/>Check"}}
+    EMB["🔢 Embed<br/>Query"]
+    SEARCH["🔍 Vector<br/>Search"]
+    CTX["📄 Build<br/>Context"]
+    LLM["🤖 LLM Call<br/>+ Context"]
+    STREAM[/"📤 Stream<br/>Response"/]
+
+    Q --> MOD
+    MOD -->|safe| EMB
+    MOD -->|blocked| BLOCK[⛔ Block]
+    EMB --> SEARCH
+    SEARCH --> CTX
+    CTX --> LLM
+    LLM --> STREAM
+
+    style Q fill:#FEF3C7,stroke:#F59E0B
+    style STREAM fill:#ECFDF5,stroke:#10B981
+    style MOD fill:#FEE2E2,stroke:#EF4444
+    style LLM fill:#F3E8FF,stroke:#A855F7
