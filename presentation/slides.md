@@ -51,6 +51,10 @@ mermaid:
 </div>
 
 ---
+
+<img src="/terka.png" class="absolute inset-0 w-full h-full object-cover object-center" />
+
+---
 layout: center
 ---
 
@@ -225,12 +229,13 @@ layout: center
 
 # What is a Vector?
 
-<div class="absolute top-28 left-12 w-80">
+<div class="absolute top-28 left-12 w-[480px]">
 
 - **Vector** = Text → array of numbers
 - **Embedding** = API call to convert text
 - Similar meaning = **similar numbers**
-- OpenAI: **1536 dimensions** (quality vs speed)
+- Model: **text-embedding-3-small**
+- Output: **1536 dimensions**
 
 </div>
 
@@ -238,7 +243,7 @@ layout: center
   <img src="/vector-space.png" class="h-44 rounded-lg" />
 </div>
 
-<div class="absolute bottom-16 left-12 right-12">
+<div class="absolute bottom-8 left-12 right-12">
 
 ```php
 $response = $openai->embeddings()->create([
@@ -424,6 +429,7 @@ layout: center
 
 **Frontend**
 - Chat widget (Stimulus + Bootstrap)
+- Symfony UX Live Components
 
 **Backend**
 - Symfony 7
